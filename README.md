@@ -1,0 +1,13 @@
+# Familienplaner
+
+Eine Anwendung zur Unterstützung bei familienrelevanten Organisationsthemen.
+
+Zuerst wird gesammelt und priorisiert (Brainstorming), danach werden die Funktionen
+mit dem größten Nutzen nach und nach umgesetzt.
+
+## Dokumentation
+
+- [Arbeitsweise](docs/arbeitsweise.md) – wie wir mit Git, Branches und Pull Requests arbeiten
+- [Brainstorming](docs/brainstorming.md) – gesammelte Ideen, ungefiltert
+- [Backlog](docs/backlog.md) – priorisierte Funktionen
+- [Entscheidungen](docs/entscheidungen/) – wichtige Architektur- und Technikentscheidungen

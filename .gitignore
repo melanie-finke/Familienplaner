@@ -1,0 +1,14 @@
+# Betriebssystem
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editoren
+.vscode/
+.idea/
+*.swp
+
+# Geheimnisse
+.env
+.env.*
+!.env.example
