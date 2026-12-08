@@ -27,3 +27,19 @@ welches Problem sie löst. Bewertet und priorisiert wird im [Backlog](backlog.md
   sodass auch Kinder sie auf dem Tablet per Antippen hinzufügen können (siehe NFA-54). Abgehakt wird beim
   Einkaufen auf dem Handy eines Erwachsenen, diese Ansicht muss zunächst nicht kinderfreundlich sein.
 - **Erfasst:** 08.12.2026
+
+### I-003 – Jahres-Ferienplaner mit Betreuungsübersicht
+- **Problem:** Schulferien sowie Schließzeiten von Hort und Kita verteilen sich über das ganze Jahr und gelten je
+  nach Kind unterschiedlich. Ohne Gesamtübersicht fällt zu spät auf, dass an manchen Tagen keine Betreuung
+  gesichert ist.
+- **Betroffen:** Eltern (Planung von Urlaub und Betreuung); indirekt die Kinder.
+- **Beispiel:** Typischer Fall: Der Hort hat eine Woche Schließzeit, die Kita einen Schließtag. Erst kurz vorher
+  fällt auf, dass an diesen Tagen kein Elternteil frei hat.
+- **Idee:** Ein Ferienplaner über das ganze Jahr für die Familie:
+  - Die **Schulferien** werden automatisch übernommen.
+  - Die **Schließzeiten von Hort und Kita** werden manuell eingetragen, und zwar **beim einzelnen Kind**. Jedes
+    Kind hat seine eigene Einrichtung und damit eigene Zeiten.
+  - Sichtbar ist, **wer wann frei hat** (Urlaub der Eltern), und für jeden Tag, **ob die Betreuung jedes Kindes
+    gesichert ist**. Lücken werden hervorgehoben.
+  - Offen: ob auch weitere Betreuungspersonen eingetragen werden können (z. B. Großeltern, Ferienbetreuung).
+- **Erfasst:** 08.12.2026
