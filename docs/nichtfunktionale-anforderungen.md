@@ -17,20 +17,25 @@ Technikentscheidungen (`docs/entscheidungen/`) müssen sie einhalten oder eine A
 | NFA-02 | Keine Plattformabhängigkeit: Die App ist nicht an ein Betriebssystem oder einen Gerätehersteller gebunden und läuft auch auf iPhone und am PC (z. B. im Browser). | MUSS | ✅ |
 | NFA-03 | Eine gemeinsame Codebasis für alle Plattformen, keine getrennten Apps je Betriebssystem. | SOLL | ❓ |
 | NFA-04 | Die Oberfläche passt sich an Handy, Tablet und PC-Bildschirm an (responsiv). | MUSS | ❓ |
+| NFA-05 | Alle Bereiche für Kinder sind auf einem **Tablet** voll nutzbar (Kinder nutzen die App vor allem dort). | MUSS | ✅ |
 
 ## 2. Nutzer und Rollen
 
 | ID | Anforderung | Verbindl. | Status |
 |----|-------------|-----------|--------|
-| NFA-10 | Mehrere Familienmitglieder können die App mit eigenem Zugang nutzen; Start mit beiden Elternteilen. | MUSS | ❓ |
-| NFA-11 | Es gibt Rollen mit unterschiedlichen Rechten (mindestens: Elternteil mit vollem Zugriff, eingeschränkter Zugang z. B. für Kinder oder Betreuungspersonen). Die Rollen müssen nicht in der ersten Version umgesetzt sein, die Architektur muss sie aber zulassen. | SOLL | ❓ |
+| NFA-10 | Mehrere Familienmitglieder nutzen die App mit eigenem Zugang: **beide Elternteile und die Kinder von Anfang an**. | MUSS | ✅ |
+| NFA-11 | Rollen ab der ersten Version: **Elternteil** (voller Zugriff) und **Kind** (eingeschränkte, kindgerechte Ansicht). | MUSS | ✅ |
+| NFA-13 | Weitere Rollen (z. B. Großeltern, Betreuungspersonen) mit begrenzter Sicht lassen sich später ergänzen, ohne die Architektur umzubauen. | SOLL | ❓ |
+| NFA-14 | Die Kinderansicht kommt mit wenig Text aus: Symbole und Farben unterstützen den Text, ersetzen ihn aber nicht (siehe NFA-54). | SOLL | ❓ |
 | NFA-12 | Sensible Inhalte (z. B. Gesundheit, Anträge, Behördenkontakte) sind nur für berechtigte Rollen sichtbar. | MUSS | ❓ |
 
 ## 3. Datenschutz und Sicherheit
 
 | ID | Anforderung | Verbindl. | Status |
 |----|-------------|-----------|--------|
-| NFA-20 | Familiendaten werden **in der EU** gespeichert – entweder selbst betrieben (zu Hause) oder bei einem EU-Anbieter. Keine Speicherung bei Anbietern außerhalb der EU. | MUSS | ❓ |
+| NFA-20 | Die App wird **bei uns zu Hause betrieben** (Self-Hosting); Familiendaten werden nicht bei Cloud-Anbietern gespeichert. | MUSS | ✅ |
+| NFA-26 | Der Server zu Hause ist nicht offen im Internet erreichbar; Zugriff von unterwegs nur über einen gesicherten Zugang (z. B. VPN). | MUSS | ❓ |
+| NFA-27 | Benachrichtigungen, die über fremde Dienste laufen (z. B. Push-Dienst des Handy-Herstellers), enthalten keine sensiblen Inhalte – oder es wird ein selbst betriebener Push-Dienst genutzt. | MUSS | ❓ |
 | NFA-21 | Die Verarbeitung richtet sich nach der DSGVO; es werden nur Daten erhoben, die für eine Funktion nötig sind (Datensparsamkeit). | MUSS | ❓ |
 | NFA-22 | Zugriff nur nach Anmeldung; Datenübertragung ausschließlich verschlüsselt (HTTPS/TLS). | MUSS | ❓ |
 | NFA-23 | Keine Werbung, kein Tracking, keine Weitergabe von Daten an Dritte. | MUSS | ❓ |
@@ -42,6 +47,7 @@ Technikentscheidungen (`docs/entscheidungen/`) müssen sie einhalten oder eine A
 | ID | Anforderung | Verbindl. | Status |
 |----|-------------|-----------|--------|
 | NFA-30 | Es gibt regelmäßige, automatische Sicherungen; eine Wiederherstellung ist dokumentiert und wurde mindestens einmal getestet. | MUSS | ❓ |
+| NFA-33 | Zusätzlich zur Sicherung zu Hause gibt es eine verschlüsselte Sicherung an einem zweiten Ort (z. B. externe Festplatte außer Haus), damit Daten bei Defekt, Brand oder Diebstahl nicht verloren gehen. | SOLL | ❓ |
 | NFA-31 | Alle Daten lassen sich in einem offenen Format exportieren (z. B. CSV, iCal, PDF), damit kein Anbieter-Lock-in entsteht. | SOLL | ❓ |
 | NFA-32 | Daten einzelner Personen lassen sich vollständig löschen. | MUSS | ❓ |
 
@@ -60,7 +66,20 @@ Technikentscheidungen (`docs/entscheidungen/`) müssen sie einhalten oder eine A
 | NFA-50 | Die Oberfläche ist komplett auf Deutsch. | MUSS | ✅ |
 | NFA-51 | Häufige Aktionen (Termin oder Aufgabe anlegen, Heute ansehen) sind auf dem Handy mit wenigen Fingertipps erreichbar – Ziel: höchstens 3. | SOLL | ❓ |
 | NFA-52 | Die App ist ohne Anleitung bedienbar, auch für technikferne Personen und Kinder (sofern für sie freigegeben). | SOLL | ❓ |
-| NFA-53 | Grundlegende Barrierefreiheit: gut lesbare Schriftgrößen, ausreichende Kontraste, Bedienung mit Bildschirmleser möglich. | SOLL | ❓ |
+| NFA-53 | Grundlegende Barrierefreiheit in der ganzen App: gut lesbare Schriftgrößen, ausreichende Kontraste, Bedienung mit Bildschirmleser möglich. | SOLL | ❓ |
+| NFA-54 | **Alle für Kinder wichtigen Elemente funktionieren für ein Kind mit Sehschärfe (Visus) von ca. 60 % auf dem Tablet** – ohne Vergrößerungshilfe und ohne Hilfe Erwachsener. | MUSS | ✅ |
+
+Umsetzung von **NFA-54** – Prüfkriterien für jede Kinderansicht (Vorschlag ❓, Werte bei Bedarf mit
+Augenarzt oder Sehfrühförderung abstimmen):
+
+- Fließtext mindestens ca. **24 px**, Überschriften und wichtige Angaben (Uhrzeit, Aufgabe) deutlich größer;
+  klare, serifenlose Schrift, kein Kursiv, keine Großbuchstaben-Blöcke.
+- **Hoher Kontrast**: mindestens 7 : 1 für Text (WCAG-Stufe AAA), mindestens 3 : 1 für Symbole und Bedienelemente.
+- **Große Tippflächen**: mindestens ca. 64 × 64 px (etwa 1 cm) mit genügend Abstand.
+- Information nie **nur** über Farbe; Symbole sind groß, einfach und eindeutig.
+- Wenige Elemente pro Bildschirm, ruhiger Hintergrund, kein Text auf Bildern.
+- Die Ansicht bleibt bei 200 % Systemvergrößerung bedienbar, ohne dass Inhalte abgeschnitten werden.
+- Abnahme: Jede Kinderfunktion wird vor dem Merge auf dem echten Familien-Tablet ausprobiert.
 
 ## 7. Leistung
 
@@ -72,8 +91,8 @@ Technikentscheidungen (`docs/entscheidungen/`) müssen sie einhalten oder eine A
 
 | ID | Anforderung | Verbindl. | Status |
 |----|-------------|-----------|--------|
-| NFA-70 | Laufende Kosten möglichst gering, Ziel: höchstens ca. 10 € pro Monat. | SOLL | ❓ |
-| NFA-71 | Der Betrieb erfordert im Alltag keine regelmäßige technische Pflege; Updates lassen sich mit wenigen Schritten einspielen. | SOLL | ❓ |
+| NFA-70 | Laufende Kosten möglichst gering, Ziel: höchstens ca. 10 € pro Monat (Strom des Servers zu Hause eingerechnet); einmalige Hardwarekosten werden bei der Technikentscheidung bewertet. | SOLL | ❓ |
+| NFA-71 | Der Betrieb zu Hause erfordert im Alltag keine regelmäßige technische Pflege; Updates und Sicherheitsupdates lassen sich mit wenigen Schritten bzw. automatisch einspielen. | SOLL | ❓ |
 | NFA-72 | Bevorzugt quelloffene Bausteine; keine Abhängigkeit von kostenpflichtigen Lizenzen. | SOLL | ❓ |
 
 ## 9. Wartbarkeit und Qualität
