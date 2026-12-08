@@ -54,3 +54,18 @@ welches Problem sie löst. Bewertet und priorisiert wird im [Backlog](backlog.md
   sie **selbst** ein, z. B. beim Heimkommen auf dem Tablet über große, gut erkennbare Akku-Symbole (siehe NFA-54).
   **Jeder sieht die Akkus aller** Familienmitglieder. Zunächst nur der Füllstand, ohne Grund oder Kommentar.
 - **Erfasst:** 08.12.2026
+
+### I-005 – Wochenkalender mit Bildern für Kinder
+- **Problem:** Die Kinder, die teils noch nicht lesen können, brauchen eine verständliche Übersicht über die Woche.
+  Ein analoger Magnetplaner wird kaum genutzt, weil die Magnete zum Herumschieben verleiten und der Plan dadurch
+  schnell nicht mehr stimmt.
+- **Betroffen:** Alle, besonders die Kinder.
+- **Beispiel:** In der Küche hängt ein Magnet-Wochenplaner. Die Kinder schieben die Magnete herum, danach stimmt
+  der Plan nicht mehr, und er wird kaum noch benutzt.
+- **Idee:** Ein Wochenkalender auf dem **Kinder-Tablet, das in der Küche hängt**. Einträge werden mit Bildern bzw.
+  Symbolen dargestellt, damit sie auch ohne Lesen verständlich sind (siehe NFA-54).
+  - **Bearbeiten** ist auch für Kinder erlaubt, aber nur bewusst über einen Bearbeiten-Button. Ein
+    versehentliches Verschieben per Antippen oder Ziehen gibt es nicht.
+  - **Unterschiedliche Detailstufen:** In der Wochenansicht stehen nur die wichtigsten Einträge (z. B. Termine,
+    Aktivitäten, Schule/Hort/Kita). In der Tagesansicht kommen Details wie „wer holt ab“ und das Essen dazu.
+- **Erfasst:** 08.12.2026
