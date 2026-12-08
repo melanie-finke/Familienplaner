@@ -1,0 +1,219 @@
+/*
+ * Global styles. Readable sizes and strong contrast for everyone (NFA-53);
+ * the children's view uses even larger values (NFA-54, see children-home.page.ts).
+ */
+:root {
+  --text: #111111;
+  --muted: #444444;
+  --border: #8a8a8a;
+  --background: #f4f6f8;
+  --surface: #ffffff;
+  --primary: #1565c0;
+  --primary-text: #ffffff;
+  --danger: #b71c1c;
+  --success: #1b5e20;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--primary);
+}
+
+.page {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.page.narrow {
+  max-width: 32rem;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  margin: 0;
+  flex: 1;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid #d0d4d8;
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0 0 1.25rem;
+  border: 0;
+  padding: 0;
+}
+
+label,
+legend {
+  font-weight: 600;
+  padding: 0;
+}
+
+label.inline {
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 1.5rem;
+  min-height: 2.75rem;
+}
+
+small {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+input[type='text'],
+input[type='password'],
+input:not([type]) {
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: 0.6rem;
+  min-height: 2.75rem;
+}
+
+input[type='radio'] {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--primary);
+  color: var(--primary-text);
+  border: 2px solid var(--primary);
+  font-weight: 600;
+}
+
+button.secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+
+button.danger {
+  background: var(--danger);
+  color: #ffffff;
+  border: 2px solid var(--danger);
+}
+
+button.link {
+  background: none;
+  border: none;
+  color: var(--primary);
+  text-decoration: underline;
+  padding: 0.5rem 0;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.success {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 8rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 2px solid #d0d4d8;
+  border-radius: 1rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+}
+
+.tile-icon {
+  font-size: 2.5rem;
+}
