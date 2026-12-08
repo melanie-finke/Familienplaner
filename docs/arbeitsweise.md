@@ -25,12 +25,41 @@ Stand: 06.12.2026
 
 ## Ablauf einer Funktion
 
-1. **Idee** landet in [brainstorming.md](brainstorming.md).
-2. **Priorisierung**: Melanie übernimmt sie in [backlog.md](backlog.md) mit Nutzen und Aufwand.
-3. **Umsetzung**: Claude legt einen Branch an und arbeitet in kleinen Commits.
-4. **Pull Request** nach `main` mit Beschreibung: was, warum, wie testen.
-5. **Review & Merge** durch Melanie (bevorzugt *Squash and merge*).
-6. Backlog-Eintrag auf „erledigt“ setzen.
+1. **Idee** landet in [brainstorming.md](brainstorming.md). → Skill `idee-erfassen`
+2. **Priorisierung**: Claude schlägt Nutzen, Aufwand und Reihenfolge vor, Melanie entscheidet;
+   Ergebnis in [backlog.md](backlog.md). → Skill `backlog-priorisieren`
+3. **Fachliche Spezifikation** unter [spezifikationen/](spezifikationen/), von Melanie abgestimmt.
+   → Skill `feature-spezifizieren`
+4. **Umsetzung**: Claude legt einen Branch an und arbeitet in kleinen Commits. → Skill `funktion-umsetzen`
+5. **Pull Request** nach `main` mit Beschreibung: was, warum, wie testen.
+6. **Review & Merge** durch Melanie (bevorzugt *Squash and merge*).
+7. Backlog-Eintrag auf „erledigt“ setzen.
+
+Technische Grundsatzentscheidungen werden unterwegs mit dem Skill `entscheidung-dokumentieren` festgehalten.
+
+## Ergebnisdokument und Kontext leeren
+
+Jeder Skill-Durchlauf ist eine eigene Sitzung:
+
+1. Am Anfang liest Claude die Arbeitsweise und das neueste Ergebnisdokument in [ergebnisse/](ergebnisse/).
+2. Am Ende schreibt Claude ein Ergebnisdokument (Ergebnisse, Entscheidungen, offene Punkte, nächster Schritt) und
+   committet es im selben Pull Request.
+3. Danach wird der Kontext geleert (neuer Chat bzw. `/clear`). Die nächste Sitzung knüpft nur über das Repo an.
+
+Vorlage und Regeln: [ergebnisse/README.md](ergebnisse/README.md).
+
+## Skills
+
+Die Abläufe oben sind als Claude-Skills im Repo hinterlegt (`.claude/skills/<name>/SKILL.md`) und gelten in jeder
+Claude-Sitzung, die mit diesem Repo arbeitet. Änderungen an den Skills laufen wie alles andere per Pull Request.
+
+| Skill | Wofür |
+|-------|-------|
+| `idee-erfassen` | Neue Idee im Dialog aufnehmen und in `brainstorming.md` eintragen |
+| `backlog-priorisieren` | Ideen nach Nutzen/Aufwand bewerten, Reihenfolge abstimmen, `backlog.md` pflegen |
+| `feature-spezifizieren` | Backlog-Eintrag zur fachlichen Spezifikation ausarbeiten |
+| `funktion-umsetzen` | Spezifizierte Funktion bauen, testen, Pull Request eröffnen |
+| `entscheidung-dokumentieren` | Technik- oder Grundsatzentscheidung in `entscheidungen/` festhalten |
 
 ## Commits
 
