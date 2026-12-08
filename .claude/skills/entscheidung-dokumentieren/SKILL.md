@@ -7,6 +7,11 @@ description: Hält eine technische oder grundsätzliche Projektentscheidung als 
 
 Ziel: Später nachvollziehen können, **warum** etwas so gemacht wurde – auch in einer neuen Claude-Sitzung.
 
+## Kontext laden
+
+Der Kontext wird nach jedem Skill geleert. Lies deshalb zuerst `docs/arbeitsweise.md` und das neueste
+Ergebnisdokument in `docs/ergebnisse/` (auf `main` und in offenen Pull Requests), um anzuknüpfen.
+
 ## Wann
 
 - Neue Technologie, Bibliothek mit großer Tragweite, Datenspeicherung, Hosting, Anmeldung, Datenschutz.
@@ -40,4 +45,10 @@ Ziel: Später nachvollziehen können, **warum** etwas so gemacht wurde – auch 
 
 ## Abschluss
 
-Ein Satz zur Entscheidung und der Link zum Pull Request.
+1. Ein Satz zur Entscheidung und der Link zum Pull Request.
+2. **Ergebnisdokument schreiben** nach der Vorlage in `docs/ergebnisse/README.md`:
+   `docs/ergebnisse/JJJJ-MM-TT-entscheidung-dokumentieren-<kurzname>.md`, im selben Branch und Pull Request committen
+   (`docs: add result summary for entscheidung-dokumentieren`).
+3. **Kontext leeren**: Melanie den Link zum Ergebnisdokument nennen und darauf hinweisen, dass jetzt der Kontext
+   geleert werden soll (neuer Chat bzw. `/clear`). Den empfohlenen nächsten Schritt als Satz zum Kopieren mitgeben,
+   z. B. „Starte `feature-spezifizieren` für Backlog #1“. Danach in dieser Sitzung keine neue Aufgabe mehr beginnen.

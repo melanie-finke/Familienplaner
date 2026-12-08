@@ -8,6 +8,11 @@ description: Bewertet Ideen aus docs/brainstorming.md nach Nutzen und Aufwand un
 Ziel: Eine klare Reihenfolge, was den größten Nutzen für die Familie bringt. **Melanie entscheidet** –
 Claude schlägt vor und begründet.
 
+## Kontext laden
+
+Der Kontext wird nach jedem Skill geleert. Lies deshalb zuerst `docs/arbeitsweise.md` und das neueste
+Ergebnisdokument in `docs/ergebnisse/` (auf `main` und in offenen Pull Requests), um anzuknüpfen.
+
 ## Ablauf
 
 1. **Lesen**: `docs/brainstorming.md` und `docs/backlog.md`. Ideen, die noch nicht im Backlog stehen, sind Kandidaten.
@@ -32,4 +37,10 @@ Claude schlägt vor und begründet.
 
 ## Abschluss
 
-Nenne die Top 3 und schlage vor, den ersten Eintrag mit `feature-spezifizieren` auszuarbeiten.
+1. Nenne die Top 3 und schlage vor, den ersten Eintrag mit `feature-spezifizieren` auszuarbeiten.
+2. **Ergebnisdokument schreiben** nach der Vorlage in `docs/ergebnisse/README.md`:
+   `docs/ergebnisse/JJJJ-MM-TT-backlog-priorisieren-<kurzname>.md`, im selben Branch und Pull Request committen
+   (`docs: add result summary for backlog-priorisieren`).
+3. **Kontext leeren**: Melanie den Link zum Ergebnisdokument nennen und darauf hinweisen, dass jetzt der Kontext
+   geleert werden soll (neuer Chat bzw. `/clear`). Den empfohlenen nächsten Schritt als Satz zum Kopieren mitgeben,
+   z. B. „Starte `feature-spezifizieren` für Backlog #1“. Danach in dieser Sitzung keine neue Aufgabe mehr beginnen.

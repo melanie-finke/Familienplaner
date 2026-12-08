@@ -8,6 +8,11 @@ description: Arbeitet einen Backlog-Eintrag im Dialog zu einer fachlichen Spezif
 Ziel: Vor dem Programmieren ist klar und von Melanie bestätigt, **was** die Funktion leisten soll – aus Sicht
 der Familie, nicht der Technik. Technische Entscheidungen gehören in `entscheidung-dokumentieren`.
 
+## Kontext laden
+
+Der Kontext wird nach jedem Skill geleert. Lies deshalb zuerst `docs/arbeitsweise.md` und das neueste
+Ergebnisdokument in `docs/ergebnisse/` (auf `main` und in offenen Pull Requests), um anzuknüpfen.
+
 ## Ablauf
 
 1. **Grundlage lesen**: Backlog-Eintrag in `docs/backlog.md`, zugehörige Idee in `docs/brainstorming.md`,
@@ -54,4 +59,10 @@ der Familie, nicht der Technik. Technische Entscheidungen gehören in `entscheid
 
 ## Abschluss
 
-Liste die offenen Fragen auf und nenne den Link zum Pull Request.
+1. Liste die offenen Fragen auf und nenne den Link zum Pull Request.
+2. **Ergebnisdokument schreiben** nach der Vorlage in `docs/ergebnisse/README.md`:
+   `docs/ergebnisse/JJJJ-MM-TT-feature-spezifizieren-<kurzname>.md`, im selben Branch und Pull Request committen
+   (`docs: add result summary for feature-spezifizieren`).
+3. **Kontext leeren**: Melanie den Link zum Ergebnisdokument nennen und darauf hinweisen, dass jetzt der Kontext
+   geleert werden soll (neuer Chat bzw. `/clear`). Den empfohlenen nächsten Schritt als Satz zum Kopieren mitgeben,
+   z. B. „Starte `feature-spezifizieren` für Backlog #1“. Danach in dieser Sitzung keine neue Aufgabe mehr beginnen.

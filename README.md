@@ -11,4 +11,5 @@ mit dem größten Nutzen nach und nach umgesetzt.
 - [Brainstorming](docs/brainstorming.md) – gesammelte Ideen, ungefiltert
 - [Backlog](docs/backlog.md) – priorisierte Funktionen
 - [Spezifikationen](docs/spezifikationen/) – fachliche Beschreibung je Funktion
+- [Ergebnisse](docs/ergebnisse/) – Ergebnisdokument nach jedem Skill-Durchlauf
 - [Entscheidungen](docs/entscheidungen/) – wichtige Architektur- und Technikentscheidungen

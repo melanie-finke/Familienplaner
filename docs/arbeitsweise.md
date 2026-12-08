@@ -37,6 +37,17 @@ Stand: 06.12.2026
 
 Technische Grundsatzentscheidungen werden unterwegs mit dem Skill `entscheidung-dokumentieren` festgehalten.
 
+## Ergebnisdokument und Kontext leeren
+
+Jeder Skill-Durchlauf ist eine eigene Sitzung:
+
+1. Am Anfang liest Claude die Arbeitsweise und das neueste Ergebnisdokument in [ergebnisse/](ergebnisse/).
+2. Am Ende schreibt Claude ein Ergebnisdokument (Ergebnisse, Entscheidungen, offene Punkte, nächster Schritt) und
+   committet es im selben Pull Request.
+3. Danach wird der Kontext geleert (neuer Chat bzw. `/clear`). Die nächste Sitzung knüpft nur über das Repo an.
+
+Vorlage und Regeln: [ergebnisse/README.md](ergebnisse/README.md).
+
 ## Skills
 
 Die Abläufe oben sind als Claude-Skills im Repo hinterlegt (`.claude/skills/<name>/SKILL.md`) und gelten in jeder

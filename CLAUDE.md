@@ -9,3 +9,5 @@ Lies vor jeder Arbeit [docs/arbeitsweise.md](docs/arbeitsweise.md) und halte dic
 - Für die wiederkehrenden Abläufe die Skills in `.claude/skills/` verwenden: `idee-erfassen`,
   `backlog-priorisieren`, `feature-spezifizieren`, `funktion-umsetzen`, `entscheidung-dokumentieren`.
 - Keine Umsetzung ohne abgestimmte Spezifikation, außer Melanie wünscht es ausdrücklich.
+- Jeder Skill endet mit einem Ergebnisdokument in `docs/ergebnisse/` (Vorlage dort im README); danach wird der
+  Kontext geleert. Zu Beginn das neueste Ergebnisdokument lesen.

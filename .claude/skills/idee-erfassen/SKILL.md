@@ -8,6 +8,11 @@ description: Nimmt eine neue Idee für den Familienplaner im Dialog auf und trä
 Ziel: Jede Idee landet vergleichbar und nachvollziehbar in `docs/brainstorming.md`.
 Hier wird **nicht** bewertet oder priorisiert – das macht der Skill `backlog-priorisieren`.
 
+## Kontext laden
+
+Der Kontext wird nach jedem Skill geleert. Lies deshalb zuerst `docs/arbeitsweise.md` und das neueste
+Ergebnisdokument in `docs/ergebnisse/` (auf `main` und in offenen Pull Requests), um anzuknüpfen.
+
 ## Ablauf
 
 1. **Zuhören und nachfragen.** Fehlt etwas aus dieser Liste, stelle höchstens 2–3 kurze Fragen auf einmal:
@@ -35,4 +40,11 @@ Hier wird **nicht** bewertet oder priorisiert – das macht der Skill `backlog-p
 
 ## Abschluss
 
-Nenne die vergebene(n) Nummer(n) und den Link zum Pull Request. Frage, ob es weitere Ideen gibt.
+1. Nenne die vergebene(n) Nummer(n) und den Link zum Pull Request. Frage, ob es weitere Ideen gibt – weitere
+   Ideen gehören noch in diese Sitzung und denselben Pull Request. Erst wenn keine mehr kommen, weiter mit Schritt 2.
+2. **Ergebnisdokument schreiben** nach der Vorlage in `docs/ergebnisse/README.md`:
+   `docs/ergebnisse/JJJJ-MM-TT-idee-erfassen-<kurzname>.md`, im selben Branch und Pull Request committen
+   (`docs: add result summary for idee-erfassen`).
+3. **Kontext leeren**: Melanie den Link zum Ergebnisdokument nennen und darauf hinweisen, dass jetzt der Kontext
+   geleert werden soll (neuer Chat bzw. `/clear`). Den empfohlenen nächsten Schritt als Satz zum Kopieren mitgeben,
+   z. B. „Starte `feature-spezifizieren` für Backlog #1“. Danach in dieser Sitzung keine neue Aufgabe mehr beginnen.

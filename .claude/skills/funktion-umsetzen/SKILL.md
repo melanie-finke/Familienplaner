@@ -7,6 +7,11 @@ description: Setzt eine spezifizierte Funktion aus dem Backlog um – Feature-Br
 
 Ziel: Eine Funktion, die ihre Akzeptanzkriterien erfüllt, als reviewbarer Pull Request.
 
+## Kontext laden
+
+Der Kontext wird nach jedem Skill geleert. Lies deshalb zuerst `docs/arbeitsweise.md` und das neueste
+Ergebnisdokument in `docs/ergebnisse/` (auf `main` und in offenen Pull Requests), um anzuknüpfen.
+
 ## Voraussetzungen prüfen
 
 - Es gibt eine Spezifikation in `docs/spezifikationen/` mit Status „abgestimmt“.
@@ -45,4 +50,10 @@ Ziel: Eine Funktion, die ihre Akzeptanzkriterien erfüllt, als reviewbarer Pull 
 
 ## Abschluss
 
-Link zum Pull Request, kurze Anleitung zum Ausprobieren, offene Punkte.
+1. Link zum Pull Request, kurze Anleitung zum Ausprobieren, offene Punkte.
+2. **Ergebnisdokument schreiben** nach der Vorlage in `docs/ergebnisse/README.md`:
+   `docs/ergebnisse/JJJJ-MM-TT-funktion-umsetzen-<kurzname>.md`, im selben Branch und Pull Request committen
+   (`docs: add result summary for funktion-umsetzen`).
+3. **Kontext leeren**: Melanie den Link zum Ergebnisdokument nennen und darauf hinweisen, dass jetzt der Kontext
+   geleert werden soll (neuer Chat bzw. `/clear`). Den empfohlenen nächsten Schritt als Satz zum Kopieren mitgeben,
+   z. B. „Starte `feature-spezifizieren` für Backlog #1“. Danach in dieser Sitzung keine neue Aufgabe mehr beginnen.
