@@ -31,19 +31,17 @@ Von Melanie festgelegt (✅):
 - **Zugang** (NFA-22, NFA-26): Schutz über Anmeldung und HTTPS, **kein VPN** (technisch zu aufwendig).
 - **Bewusst nicht in Version 1** (⏸): Push-Benachrichtigungen (NFA-42, NFA-27) – Erinnerungen zunächst nur in der
   App; Datensicherung (NFA-30, NFA-33).
+- **Java** (NFA-83): Melanie ist Java-Entwicklerin und muss den Quellcode bei Bedarf verstehen können; Hauptsprache
+  Java, andere Sprachen nur wo unvermeidbar.
+- **Alle übrigen Vorschläge** von Claude wurden von Melanie bestätigt (✅), einschließlich der Prüfkriterien zu NFA-54.
 
 ## Offene Punkte
 
-- Prüfkriterien zu NFA-54 (Schriftgröße ≥ 24 px, Kontrast 7 : 1, Tippflächen ≥ 64 px usw.) sind Vorschläge von
-  Claude – ggf. mit Augenarzt oder Sehfrühförderung abstimmen.
-- Folgen aus dem Betrieb zu Hause, als Annahmen aufgenommen und noch zu bestätigen:
-  - Soll die App auch **von unterwegs** erreichbar sein oder nur im Heim-WLAN? Bei Erreichbarkeit von außen
-    gelten zusätzliche Schutzmaßnahmen (NFA-28). Klärung spätestens bei der Technikentscheidung.
-  - Laufende Kosten inkl. Strom; Hardwarekosten werden bei der Technikentscheidung bewertet (NFA-70).
+- Soll die App auch **von unterwegs** erreichbar sein oder nur im Heim-WLAN? Bei Erreichbarkeit von außen gelten
+  zusätzliche Schutzmaßnahmen (NFA-28). Klärung bei der Technikentscheidung.
 - Ohne Datensicherung können Daten bei einem Defekt des Servers verloren gehen; der Datenexport (NFA-31) bietet
   eine einfache Absicherung. NFA-30/33 vor dem Alltagseinsatz erneut bewerten.
-- Alle übrigen mit ❓ markierten Anforderungen sind Vorschläge von Claude.
 
 ## Nächster Schritt
 
-Nach Review und Merge von PR #2: „Starte `idee-erfassen` – ich möchte mit dem Brainstorming beginnen.“
+Nach Merge von PR #2: „Starte `entscheidung-dokumentieren` für den Technologie-Stack (Java, NFA-83).“
