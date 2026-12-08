@@ -1,6 +1,6 @@
 # 0001 – Technologie-Stack
 
-Datum: 08.12.2026 · Status: vorgeschlagen
+Datum: 08.12.2026 · Status: angenommen
 
 ## Kontext
 

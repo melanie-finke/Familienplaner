@@ -10,7 +10,7 @@ der Technologie-Stack entschieden werden, mit Java als Hauptsprache (NFA-83).
 
 ## Ergebnisse
 
-- [Entscheidung 0001 – Technologie-Stack](../entscheidungen/0001-technologie-stack.md), Status **vorgeschlagen**.
+- [Entscheidung 0001 – Technologie-Stack](../entscheidungen/0001-technologie-stack.md), Status **angenommen**.
 - [NFA-83](../nichtfunktionale-anforderungen.md) angepasst (Java für Server und Fachlogik, TypeScript für die Oberfläche).
 - Betrachtet wurden drei Optionen, jeweils mit Spring Boot (Java 21) und PWA:
   A) Thymeleaf + htmx, B) Vaadin Flow, C) TypeScript-Frontend. Native Apps wurden verworfen.
@@ -24,11 +24,10 @@ der Technologie-Stack entschieden werden, mit Java als Hauptsprache (NFA-83).
   Spring am ähnlichsten. Verglichen mit Vue, React, Svelte und Lit/Preact.
 - **NFA-83 angepasst** (Melanie): Server und Fachlogik ausschließlich in Java, Oberfläche in TypeScript, „dünn“ und
   strikt typisiert. Damit ist Option C mit den NFAs vereinbar.
-- **Status „vorgeschlagen“** (Melanie): Die Annahme erfolgt beim Review des Pull Requests.
+- **Status „angenommen“** (Melanie): Entscheidung 0001 von Melanie angenommen.
 
 ## Offene Punkte
 
-- Beim Review den Status von Entscheidung 0001 auf „angenommen“ setzen.
 - Folgeentscheidungen: Datenbank, Server-Hardware/Hosting zu Hause, Erreichbarkeit von unterwegs (NFA-28), Anmeldung.
 
 ## Nächster Schritt
