@@ -5,7 +5,7 @@ Gepflegt mit dem Skill `backlog-priorisieren`.
 
 | # | Funktion | Idee | Nutzen | Aufwand | Status | Spezifikation |
 |---|----------|------|--------|---------|--------|---------------|
-| 1 | Grundgerüst: Familienmitglieder, Rollen, Anmeldung, Küchen-Tablet | – | hoch | mittel | spezifiziert | [001](spezifikationen/001-grundgeruest.md) |
+| 1 | Grundgerüst: Familienmitglieder, Rollen, Anmeldung, Küchen-Tablet | – | hoch | mittel | in Arbeit | [001](spezifikationen/001-grundgeruest.md) |
 | 2 | Jahres-Ferienplaner mit Betreuungsübersicht | [I-003](brainstorming.md#i-003--jahres-ferienplaner-mit-betreuungsübersicht) | hoch | hoch | offen | – |
 | 3 | To-do-Liste je Elternteil mit Kategorien | [I-001](brainstorming.md#i-001--to-do-liste-je-elternteil-mit-kategorien) | hoch | gering | offen | – |
 | 4 | Einkaufsliste mit Bildern | [I-002](brainstorming.md#i-002--einkaufsliste-mit-bildern-auch-für-kinder-bedienbar) | hoch | mittel | offen | – |

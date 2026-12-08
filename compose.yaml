@@ -1,0 +1,19 @@
+# PostgreSQL for development and – until the hosting decision – for the server at home.
+# Start: docker compose up -d   ·   Stop: docker compose down
+# The password comes from the file .env (copy .env.example to .env and choose a password).
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-familienplaner}
+      POSTGRES_USER: ${DB_USER:-familienplaner}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Bitte DB_PASSWORD in der Datei .env setzen}
+    ports:
+      # only reachable from this computer
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - familienplaner-db:/var/lib/postgresql/data
+
+volumes:
+  familienplaner-db:
