@@ -86,3 +86,18 @@ welches Problem sie löst. Bewertet und priorisiert wird im [Backlog](backlog.md
   - Bezug zu [I-005](#i-005--wochenkalender-mit-bildern-für-kinder): Das bestätigte Essen könnte in der
     Tagesansicht erscheinen.
 - **Erfasst:** 08.12.2026
+
+### I-007 – Vorratsübersicht per Foto vom Kassenzettel (Zukunft)
+- **Problem:** Niemand weiß genau, was noch im Haus ist. Beim Planen von Essen und Einkäufen muss man jedes Mal
+  nachsehen, oder es wird doppelt bzw. gar nicht gekauft.
+- **Betroffen:** Eltern (Einkauf und Essensplanung).
+- **Beispiel:** Typischer Fall: Beim Bestätigen eines Rezepts ist unklar, ob noch genug Mehl da ist. Man muss erst
+  im Schrank nachschauen.
+- **Idee:** Nach dem Einkauf wird der Kassenzettel fotografiert, und die App erkennt die gekauften Artikel. So
+  weiß sie selbst, was im Haus ist. Baut auf
+  [I-006](#i-006--rezepte-mit-zutaten-essenswunsch-und-einkaufsliste) und
+  [I-002](#i-002--einkaufsliste-mit-bildern-auch-für-kinder-bedienbar) auf, z. B. könnten fehlende Zutaten
+  automatisch vorgeschlagen werden. Ausdrücklich als Idee **für später** gedacht.
+  - Hinweis: Die Texterkennung müsste bei uns zu Hause laufen, ohne Cloud-Dienst (NFA-20).
+  - Offen: Wie erfährt die App, dass etwas verbraucht ist? Wofür wird die Vorratsübersicht vor allem genutzt?
+- **Erfasst:** 08.12.2026
