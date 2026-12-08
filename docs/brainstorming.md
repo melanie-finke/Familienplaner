@@ -43,3 +43,14 @@ welches Problem sie löst. Bewertet und priorisiert wird im [Backlog](backlog.md
     gesichert ist**. Lücken werden hervorgehoben.
   - Offen: ob auch weitere Betreuungspersonen eingetragen werden können (z. B. Großeltern, Ferienbetreuung).
 - **Erfasst:** 08.12.2026
+
+### I-004 – Akku-Anzeige: Wie voll ist jeder gerade?
+- **Problem:** Wer gereizt nach Hause kommt, wird oft missverstanden. Den anderen ist nicht bewusst, wie
+  anstrengend der Tag war, und es kommt schneller zu Konflikten.
+- **Betroffen:** Alle Familienmitglieder.
+- **Beispiel:** Ein Kind kommt nach einem sehr nervigen Schultag heim und ist total gereizt, aber keinem ist klar,
+  woran das liegt.
+- **Idee:** Jedes Familienmitglied hat eine „Akku-Anzeige“ für die eigene Energie bzw. Stimmung. Man stellt
+  sie **selbst** ein, z. B. beim Heimkommen auf dem Tablet über große, gut erkennbare Akku-Symbole (siehe NFA-54).
+  **Jeder sieht die Akkus aller** Familienmitglieder. Zunächst nur der Füllstand, ohne Grund oder Kommentar.
+- **Erfasst:** 08.12.2026
