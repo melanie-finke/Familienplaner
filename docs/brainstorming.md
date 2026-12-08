@@ -69,3 +69,20 @@ welches Problem sie löst. Bewertet und priorisiert wird im [Backlog](backlog.md
   - **Unterschiedliche Detailstufen:** In der Wochenansicht stehen nur die wichtigsten Einträge (z. B. Termine,
     Aktivitäten, Schule/Hort/Kita). In der Tagesansicht kommen Details wie „wer holt ab“ und das Essen dazu.
 - **Erfasst:** 08.12.2026
+
+### I-006 – Rezepte mit Zutaten: Essenswunsch und Einkaufsliste
+- **Problem:** Was gekocht werden soll, wird spontan entschieden. Die Zutaten müssen jedes Mal einzeln auf die
+  Einkaufsliste übertragen werden, und Essenswünsche der Kinder gehen unter.
+- **Betroffen:** Alle: Kinder und Eltern wünschen sich Essen, Eltern planen und kaufen ein.
+- **Beispiel:** Typischer Fall: Ein Kind wünscht sich Pfannkuchen. Beim Einkauf fehlen dann die Eier, weil niemand
+  daran gedacht hat, sie auf die Liste zu setzen.
+- **Idee:** Eine Rezeptsammlung, bei der zu jedem Rezept die Zutaten hinterlegt sind.
+  - **Essenswunsch:** Alle, auch die Kinder, können ein Rezept als Wunsch antippen, auf dem Küchen-Tablet mit Bild
+    (siehe NFA-54).
+  - **Bestätigen:** Erst wenn ein Erwachsener den Wunsch bestätigt, kommen Zutaten auf die Einkaufsliste
+    ([I-002](#i-002--einkaufsliste-mit-bildern-auch-für-kinder-bedienbar)). Dabei wird von Hand ausgewählt, welche
+    Zutaten wirklich auf die Liste sollen, z. B. nicht, was ohnehin da ist.
+  - **Rezepte erfassen:** Eigene Rezepte selbst eintragen, interessant wäre auch ein **Import aus dem Internet**.
+  - Bezug zu [I-005](#i-005--wochenkalender-mit-bildern-für-kinder): Das bestätigte Essen könnte in der
+    Tagesansicht erscheinen.
+- **Erfasst:** 08.12.2026
