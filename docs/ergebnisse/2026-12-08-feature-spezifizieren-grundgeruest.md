@@ -38,7 +38,8 @@ Der Technologie-Stack ist entschieden ([0001](../entscheidungen/0001-technologie
 - Erreichbarkeit von unterwegs (NFA-28) – Technikentscheidung zum Hosting.
 - Technische Ausgestaltung des Notfall-Zugangs am Server.
 - Konkrete Symbolauswahl; Prüfung auf dem Familien-Tablet (NFA-54).
-- Sitzungsdauer: 30 Tage am eigenen Gerät, 2 Minuten am Küchen-Tablet – passend?
+- Sitzungsdauer: 30 Tage am eigenen Gerät, 2 Minuten für die Elternansicht am Küchen-Tablet – passend?
+  (Der Familienmodus bleibt dauerhaft aktiv.)
 - Vor der Umsetzung fehlen weiterhin die Entscheidungen zu Datenbank und Hosting zu Hause.
 
 ## Nächster Schritt

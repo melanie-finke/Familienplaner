@@ -118,7 +118,8 @@ Beispiel (erfunden): Elternteil „Sonne“ legt Elternteil „Mond“ sowie die
 - **Passwort:** mindestens 12 Zeichen (NFA-28). **PIN:** 4 bis 6 Ziffern, gilt nur am Küchen-Tablet.
 - **Sperre:** 5 Fehlversuche → 5 Minuten Sperre je Elternteil (NFA-28).
 - **Sitzungen:** Am eigenen Gerät bleibt die Anmeldung bestehen, bis zur Abmeldung oder nach 30 Tagen ohne Nutzung.
-  Am Küchen-Tablet endet die Elternsitzung nach 2 Minuten ohne Bedienung.
+  Am Küchen-Tablet endet nur die Elternansicht nach 2 Minuten ohne Bedienung; der Familienmodus (Kinderansicht)
+  bleibt dauerhaft aktiv, bis die Freigabe widerrufen wird.
 - **Küchen-Tablet:** Nur ein angemeldeter Elternteil kann ein Gerät freigeben; jede Freigabe ist einzeln
   widerrufbar. Ein freigegebenes Tablet gewährt ohne PIN nur die Kinderansicht.
 - **Verbindung:** Zugriff nur über HTTPS (NFA-22), kein VPN (NFA-26), alles läuft auf dem Server zu Hause (NFA-20).
@@ -186,4 +187,5 @@ Küchen-Tablet
 - **Notfall-Zugang am Server:** Wie genau, wird bei der Umsetzung festgelegt und dokumentiert.
 - **Symbolauswahl:** Welche Symbole (z. B. 20 Tiere) – Vorschlag bei der Umsetzung, Prüfung auf dem
   Familien-Tablet.
-- **Sitzungsdauer:** Sind 30 Tage am eigenen Gerät und 2 Minuten am Küchen-Tablet passend?
+- **Sitzungsdauer:** Sind 30 Tage am eigenen Gerät und 2 Minuten für die Elternansicht am Küchen-Tablet passend?
+  (Der Familienmodus selbst bleibt dauerhaft aktiv.)
