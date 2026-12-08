@@ -5,7 +5,7 @@ Gepflegt mit dem Skill `backlog-priorisieren`.
 
 | # | Funktion | Idee | Nutzen | Aufwand | Status | Spezifikation |
 |---|----------|------|--------|---------|--------|---------------|
-| 1 | Grundgerüst: Familienmitglieder, Rollen, Anmeldung, Küchen-Tablet | – | hoch | mittel | offen | – |
+| 1 | Grundgerüst: Familienmitglieder, Rollen, Anmeldung, Küchen-Tablet | – | hoch | mittel | spezifiziert | [001](spezifikationen/001-grundgeruest.md) |
 | 2 | Jahres-Ferienplaner mit Betreuungsübersicht | [I-003](brainstorming.md#i-003--jahres-ferienplaner-mit-betreuungsübersicht) | hoch | hoch | offen | – |
 | 3 | To-do-Liste je Elternteil mit Kategorien | [I-001](brainstorming.md#i-001--to-do-liste-je-elternteil-mit-kategorien) | hoch | gering | offen | – |
 | 4 | Einkaufsliste mit Bildern | [I-002](brainstorming.md#i-002--einkaufsliste-mit-bildern-auch-für-kinder-bedienbar) | hoch | mittel | offen | – |
@@ -20,8 +20,8 @@ Status: offen · spezifiziert · in Arbeit · im Review · erledigt
 
 1. **Grundgerüst** – Alle Funktionen brauchen Familienmitglieder mit den Rollen Elternteil und Kind (NFA-10/11),
    eine Anmeldung (NFA-22) und eine Lösung für das gemeinsam genutzte Küchen-Tablet. Als eigener Eintrag, damit
-   die erste Fachfunktion nicht nebenbei die Basis mitbauen muss. Vor der Umsetzung sind die Entscheidungen zu
-   Datenbank und Hosting zu Hause nötig.
+   die erste Fachfunktion nicht nebenbei die Basis mitbauen muss. Die Datenbank ist entschieden
+   ([0002](entscheidungen/0002-datenbank.md)); die Entscheidung zum Hosting zu Hause steht noch aus.
 2. **Ferienplaner (I-003)** – Bewusst vorgezogen trotz hohem Aufwand: Urlaub und Betreuung für das kommende Jahr
    werden jetzt geplant. Betreuungslücken haben ernste Folgen.
 3. **To-do-Liste (I-001)** – Quick Win: hoher Nutzen (verpasste Fristen, Rechnungen), geringer Aufwand, da die

@@ -1,6 +1,6 @@
 # 001 – Grundgerüst: Familienmitglieder, Rollen, Anmeldung, Küchen-Tablet
 
-Stand: 08.12.2026 · Status: Entwurf · Backlog: #1 · Idee: –
+Stand: 08.12.2026 · Status: abgestimmt · Backlog: #1 · Idee: –
 
 ## Ziel
 
