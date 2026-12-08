@@ -16,3 +16,14 @@ welches Problem sie löst. Bewertet und priorisiert wird im [Backlog](backlog.md
   sieht jeder nur die eigene. Gemeinsame Sicht und gegenseitiges Zuweisen von Aufgaben wären eine spätere
   Erweiterung.
 - **Erfasst:** 08.12.2026
+
+### I-002 – Einkaufsliste mit Bildern, auch für Kinder bedienbar
+- **Problem:** Wer merkt, dass etwas fehlt, kann es nicht sofort festhalten, vor allem die Kinder nicht. Dinge
+  werden mündlich weitergegeben und beim Einkauf vergessen.
+- **Betroffen:** Alle: Kinder setzen Dinge auf die Liste, Erwachsene kaufen ein.
+- **Beispiel:** Typischer Fall: Ein Kind merkt, dass das Müsli leer ist, sagt Bescheid, und beim Einkauf ist es
+  vergessen.
+- **Idee:** **Eine gemeinsame Einkaufsliste** für die ganze Familie. Typische Artikel sind als Bilder auswählbar,
+  sodass auch Kinder sie auf dem Tablet per Antippen hinzufügen können (siehe NFA-54). Abgehakt wird beim
+  Einkaufen auf dem Handy eines Erwachsenen, diese Ansicht muss zunächst nicht kinderfreundlich sein.
+- **Erfasst:** 08.12.2026
