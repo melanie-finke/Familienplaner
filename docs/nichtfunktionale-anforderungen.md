@@ -24,7 +24,7 @@ Technikentscheidungen (`docs/entscheidungen/`) müssen sie einhalten oder eine A
 
 | ID | Anforderung | Verbindl. | Status |
 |----|-------------|-----------|--------|
-| NFA-10 | Mehrere Familienmitglieder nutzen die App mit eigenem Zugang: **beide Elternteile und die Kinder von Anfang an**. | MUSS | ✅ |
+| NFA-10 | Mehrere Familienmitglieder nutzen die App: **beide Elternteile und die Kinder von Anfang an**. Eltern haben einen eigenen Zugang; Kinder sind als Familienmitglieder angelegt und nutzen in Version 1 ohne eigene Anmeldung die gemeinsame Kinderansicht auf dem Küchen-Tablet. *(Angepasst am 08.12.2026 mit Spezifikation [001](spezifikationen/001-grundgeruest.md).)* | MUSS | ✅ |
 | NFA-11 | Rollen ab der ersten Version: **Elternteil** (voller Zugriff) und **Kind** (eingeschränkte, kindgerechte Ansicht). | MUSS | ✅ |
 | NFA-13 | Weitere Rollen (z. B. Großeltern, Betreuungspersonen) mit begrenzter Sicht lassen sich später ergänzen, ohne die Architektur umzubauen. | SOLL | ✅ |
 | NFA-14 | Die Kinderansicht kommt mit wenig Text aus: Symbole und Farben unterstützen den Text, ersetzen ihn aber nicht (siehe NFA-54). | SOLL | ✅ |
