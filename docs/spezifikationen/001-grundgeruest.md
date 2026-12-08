@@ -73,7 +73,7 @@ Beispiel (erfunden): Elternteil „Sonne“ legt Elternteil „Mond“ sowie die
 
 1. Im Familienmodus tippt ein Elternteil auf „Eltern“ und dann auf sein Symbol.
 2. Er gibt seine PIN ein und sieht seine Elternansicht.
-3. Nach 2 Minuten ohne Bedienung oder beim Tippen auf „Fertig“ kehrt das Tablet in den Familienmodus zurück.
+3. Nach der eingestellten Zeit ohne Bedienung (Standard: 2 Minuten) oder beim Tippen auf „Fertig“ kehrt das Tablet in den Familienmodus zurück.
 
 ### Hauptablauf E – Kinderansicht
 
@@ -118,8 +118,10 @@ Beispiel (erfunden): Elternteil „Sonne“ legt Elternteil „Mond“ sowie die
 - **Passwort:** mindestens 12 Zeichen (NFA-28). **PIN:** 4 bis 6 Ziffern, gilt nur am Küchen-Tablet.
 - **Sperre:** 5 Fehlversuche → 5 Minuten Sperre je Elternteil (NFA-28).
 - **Sitzungen:** Am eigenen Gerät bleibt die Anmeldung bestehen, bis zur Abmeldung oder nach 30 Tagen ohne Nutzung.
-  Am Küchen-Tablet endet nur die Elternansicht nach 2 Minuten ohne Bedienung; der Familienmodus (Kinderansicht)
+  Am Küchen-Tablet endet nur die Elternansicht nach einer Zeit ohne Bedienung; der Familienmodus (Kinderansicht)
   bleibt dauerhaft aktiv, bis die Freigabe widerrufen wird.
+- **Zeit bis zur Rückkehr in den Familienmodus:** Standard 2 Minuten; Eltern können sie in den Einstellungen
+  ändern (1 bis 30 Minuten). Die Einstellung gilt für alle Küchen-Tablets.
 - **Küchen-Tablet:** Nur ein angemeldeter Elternteil kann ein Gerät freigeben; jede Freigabe ist einzeln
   widerrufbar. Ein freigegebenes Tablet gewährt ohne PIN nur die Kinderansicht.
 - **Verbindung:** Zugriff nur über HTTPS (NFA-22), kein VPN (NFA-26), alles läuft auf dem Server zu Hause (NFA-20).
@@ -164,8 +166,10 @@ Küchen-Tablet
       Tablet die Kinderansicht – auch nach einem Neustart des Tablets.
 - [ ] Gegeben ein Küchen-Tablet, wenn ein Elternteil sein Symbol antippt und die richtige PIN eingibt, dann sieht er
       seine Elternansicht.
-- [ ] Gegeben ein Elternteil in der Elternansicht am Küchen-Tablet, wenn 2 Minuten nichts bedient wird, dann kehrt
-      das Tablet in den Familienmodus zurück.
+- [ ] Gegeben ein Elternteil in der Elternansicht am Küchen-Tablet und die Standardeinstellung, wenn 2 Minuten
+      nichts bedient wird, dann kehrt das Tablet in den Familienmodus zurück.
+- [ ] Gegeben ein Elternteil ändert die Zeit auf 5 Minuten, wenn danach 5 Minuten nichts bedient wird, dann kehrt
+      das Tablet in den Familienmodus zurück – vorher nicht.
 - [ ] Gegeben ein freigegebenes Tablet, wenn ein Elternteil die Freigabe am Handy widerruft, dann zeigt das Tablet
       beim nächsten Aufruf nur noch die Anmeldeseite.
 - [ ] Gegeben die Kinderansicht und die Elternauswahl, wenn sie auf dem Familien-Tablet geprüft werden, dann sind
@@ -187,5 +191,4 @@ Küchen-Tablet
 - **Notfall-Zugang am Server:** Wie genau, wird bei der Umsetzung festgelegt und dokumentiert.
 - **Symbolauswahl:** Welche Symbole (z. B. 20 Tiere) – Vorschlag bei der Umsetzung, Prüfung auf dem
   Familien-Tablet.
-- **Sitzungsdauer:** Sind 30 Tage am eigenen Gerät und 2 Minuten für die Elternansicht am Küchen-Tablet passend?
-  (Der Familienmodus selbst bleibt dauerhaft aktiv.)
+- **Sitzungsdauer am eigenen Gerät:** Sind 30 Tage passend?

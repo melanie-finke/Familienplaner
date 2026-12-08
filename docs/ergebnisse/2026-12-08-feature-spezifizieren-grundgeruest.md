@@ -12,7 +12,7 @@ Der Technologie-Stack ist entschieden ([0001](../entscheidungen/0001-technologie
 
 - Spezifikation [001 – Grundgerüst](../spezifikationen/001-grundgeruest.md), Status **Entwurf**: Ziel, User Stories,
   Abläufe (Ersteinrichtung, Anmeldung, Küchen-Tablet einrichten, Eltern am Tablet, Kinderansicht), Sonderfälle,
-  fachliche Regeln mit NFA-Bezug, 17 Akzeptanzkriterien, Abgrenzung, offene Fragen.
+  fachliche Regeln mit NFA-Bezug, 18 Akzeptanzkriterien, Abgrenzung, offene Fragen.
 - [NFA-10](../nichtfunktionale-anforderungen.md) angepasst: Kinder ohne eigenen Zugang in Version 1.
 - Backlog #1 bleibt „offen“, bis Melanie die Spezifikation abstimmt.
 
@@ -20,8 +20,9 @@ Der Technologie-Stack ist entschieden ([0001](../entscheidungen/0001-technologie
 
 - **Kinder ohne Anmeldung:** Das Küchen-Tablet zeigt allen Kindern dieselbe Kinderansicht – einfach und kindgerecht.
   Kinder bleiben als Familienmitglieder angelegt, damit Funktionen ihnen Einträge zuordnen können.
-- **Eltern am Küchen-Tablet mit Symbol + PIN**, Rückkehr in den Familienmodus nach 2 Minuten; auf eigenen Geräten
-  Benutzername + Passwort.
+- **Eltern am Küchen-Tablet mit Symbol + PIN**, Rückkehr in den Familienmodus nach 2 Minuten ohne Bedienung –
+  von den Eltern einstellbar (1 bis 30 Minuten); der Familienmodus selbst bleibt dauerhaft aktiv. Auf eigenen
+  Geräten Benutzername + Passwort.
 - **Kinder nur am Küchen-Tablet**, keine eigenen Geräte in Version 1.
 - **Angaben je Mitglied:** Name, Rolle, Farbe, Symbol oder Foto – kein Geburtsdatum.
 - **Ersteinrichtung in der App:** Der erste Aufruf legt das erste Elternkonto an.
@@ -38,8 +39,7 @@ Der Technologie-Stack ist entschieden ([0001](../entscheidungen/0001-technologie
 - Erreichbarkeit von unterwegs (NFA-28) – Technikentscheidung zum Hosting.
 - Technische Ausgestaltung des Notfall-Zugangs am Server.
 - Konkrete Symbolauswahl; Prüfung auf dem Familien-Tablet (NFA-54).
-- Sitzungsdauer: 30 Tage am eigenen Gerät, 2 Minuten für die Elternansicht am Küchen-Tablet – passend?
-  (Der Familienmodus bleibt dauerhaft aktiv.)
+- Sitzungsdauer am eigenen Gerät: 30 Tage – passend?
 - Vor der Umsetzung fehlen weiterhin die Entscheidungen zu Datenbank und Hosting zu Hause.
 
 ## Nächster Schritt
