@@ -104,7 +104,7 @@ Sehfrühförderung nachschärfen):
 | NFA-80 | Akzeptanzkriterien jeder Spezifikation sind, wo sinnvoll möglich, durch automatisierte Tests abgedeckt. | MUSS | ✅ |
 | NFA-81 | Der Code ist modular, sodass Funktionen unabhängig voneinander ergänzt werden können. | SOLL | ✅ |
 | NFA-82 | Code, Bezeichner und Kommentare auf Englisch; Doku auf Deutsch (siehe Arbeitsweise). | MUSS | ✅ |
-| NFA-83 | **Melanie (Java-Entwicklerin) kann den Quellcode bei Bedarf verstehen.** Hauptsprache ist Java; wo eine andere Sprache unvermeidbar ist (z. B. für die Oberfläche), nur verbreitete, gut lesbare Technik und so wenig wie möglich. | MUSS | ✅ |
+| NFA-83 | **Melanie (Java-Entwicklerin) kann den Quellcode bei Bedarf verstehen.** **Server und Fachlogik** (inkl. Rechteprüfung und Datenschutz) sind ausschließlich in **Java**. Die **Oberfläche** ist in **TypeScript** mit einem verbreiteten Framework umgesetzt; sie bleibt „dünn“ (Anzeige und Eingabe, keine Geschäftsregeln) und verwendet strikte Typisierung und möglichst wenige Zusatzbibliotheken. Weitere Sprachen nur, wo unvermeidbar. *(Angepasst am 08.12.2026 mit Entscheidung [0001](entscheidungen/0001-technologie-stack.md).)* | MUSS | ✅ |
 
 ## Änderungen
 
