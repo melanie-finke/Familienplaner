@@ -26,12 +26,13 @@ Deshalb wurde zuerst `entscheidung-dokumentieren` durchgeführt.
   PostgreSQL mit Testcontainers.
 - **Fotos in der Datenbank**, damit Löschen (NFA-32) und spätere Sicherungen (NFA-30) vollständig sind.
 
+- **Docker** für Entwicklung und Tests ist auf Melanies Rechner vorhanden (von Melanie bestätigt).
+
 ## Offene Punkte
 
 - **Hosting zu Hause** (Hardware, gemeinsamer Start von App und Datenbank, HTTPS-Zertifikat, Erreichbarkeit von
   unterwegs nach NFA-28) – vor der ersten Inbetriebnahme mit `entscheidung-dokumentieren` festhalten. Für die
   Entwicklung des Grundgerüsts nicht blockierend.
-- Für Entwicklung und Tests wird Docker auf Melanies Rechner benötigt.
 - Weiter offen aus Spezifikation 001: Notfall-Zugang am Server, Symbolauswahl, Sitzungsdauer 30 Tage.
 
 ## Nächster Schritt
