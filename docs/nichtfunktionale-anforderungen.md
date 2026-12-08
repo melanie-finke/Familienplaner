@@ -7,7 +7,8 @@ Technikentscheidungen (`docs/entscheidungen/`) müssen sie einhalten oder eine A
 
 **Verbindlichkeit:** **MUSS** = zwingend · **SOLL** = Ziel, Abweichung nur mit Begründung · **KANN** = wünschenswert
 
-**Status:** ✅ festgelegt (von Melanie bestätigt) · ❓ Annahme (noch zu bestätigen)
+**Status:** ✅ festgelegt (von Melanie bestätigt) · ❓ Annahme (noch zu bestätigen) ·
+⏸ später (bewusst nicht in Version 1; wird vor Einführung erneut bewertet)
 
 ## 1. Plattform
 
@@ -34,10 +35,11 @@ Technikentscheidungen (`docs/entscheidungen/`) müssen sie einhalten oder eine A
 | ID | Anforderung | Verbindl. | Status |
 |----|-------------|-----------|--------|
 | NFA-20 | Die App wird **bei uns zu Hause betrieben** (Self-Hosting); Familiendaten werden nicht bei Cloud-Anbietern gespeichert. | MUSS | ✅ |
-| NFA-26 | Der Server zu Hause ist nicht offen im Internet erreichbar; Zugriff von unterwegs nur über einen gesicherten Zugang (z. B. VPN). | MUSS | ❓ |
-| NFA-27 | Benachrichtigungen, die über fremde Dienste laufen (z. B. Push-Dienst des Handy-Herstellers), enthalten keine sensiblen Inhalte – oder es wird ein selbst betriebener Push-Dienst genutzt. | MUSS | ❓ |
+| NFA-26 | **Kein VPN.** Der Zugang ist für die Familie ohne zusätzliche Technik nutzbar; geschützt wird er über die Anmeldung (NFA-22). | MUSS | ✅ |
+| NFA-28 | Ist der Server von außerhalb des Heimnetzes erreichbar, gelten zusätzlich: starke Passwörter, Sperre nach mehreren Fehlversuchen, automatische Sicherheitsupdates. | MUSS | ❓ |
+| NFA-27 | Werden Push-Nachrichten eingeführt (siehe NFA-42): Nachrichten, die über fremde Dienste laufen (z. B. Push-Dienst des Handy-Herstellers), enthalten keine sensiblen Inhalte – oder es wird ein selbst betriebener Push-Dienst genutzt. | MUSS | ⏸ |
 | NFA-21 | Die Verarbeitung richtet sich nach der DSGVO; es werden nur Daten erhoben, die für eine Funktion nötig sind (Datensparsamkeit). | MUSS | ❓ |
-| NFA-22 | Zugriff nur nach Anmeldung; Datenübertragung ausschließlich verschlüsselt (HTTPS/TLS). | MUSS | ❓ |
+| NFA-22 | **Zugriff nur nach Anmeldung**; Datenübertragung ausschließlich verschlüsselt (HTTPS/TLS). | MUSS | ✅ |
 | NFA-23 | Keine Werbung, kein Tracking, keine Weitergabe von Daten an Dritte. | MUSS | ❓ |
 | NFA-24 | Zugangsdaten und Schlüssel liegen nie im Repository (siehe Arbeitsweise). | MUSS | ✅ |
 | NFA-25 | Hochgeladene Dokumente (z. B. Befunde, Bescheide) werden verschlüsselt gespeichert. | SOLL | ❓ |
@@ -46,8 +48,8 @@ Technikentscheidungen (`docs/entscheidungen/`) müssen sie einhalten oder eine A
 
 | ID | Anforderung | Verbindl. | Status |
 |----|-------------|-----------|--------|
-| NFA-30 | Es gibt regelmäßige, automatische Sicherungen; eine Wiederherstellung ist dokumentiert und wurde mindestens einmal getestet. | MUSS | ❓ |
-| NFA-33 | Zusätzlich zur Sicherung zu Hause gibt es eine verschlüsselte Sicherung an einem zweiten Ort (z. B. externe Festplatte außer Haus), damit Daten bei Defekt, Brand oder Diebstahl nicht verloren gehen. | SOLL | ❓ |
+| NFA-30 | Es gibt regelmäßige, automatische Sicherungen; eine Wiederherstellung ist dokumentiert und wurde mindestens einmal getestet. **Nicht in Version 1.** | MUSS | ⏸ |
+| NFA-33 | Zusätzlich zur Sicherung zu Hause gibt es eine verschlüsselte Sicherung an einem zweiten Ort (z. B. externe Festplatte außer Haus), damit Daten bei Defekt, Brand oder Diebstahl nicht verloren gehen. **Nicht in Version 1.** | SOLL | ⏸ |
 | NFA-31 | Alle Daten lassen sich in einem offenen Format exportieren (z. B. CSV, iCal, PDF), damit kein Anbieter-Lock-in entsteht. | SOLL | ❓ |
 | NFA-32 | Daten einzelner Personen lassen sich vollständig löschen. | MUSS | ❓ |
 
@@ -57,7 +59,7 @@ Technikentscheidungen (`docs/entscheidungen/`) müssen sie einhalten oder eine A
 |----|-------------|-----------|--------|
 | NFA-40 | Wichtige Informationen (z. B. heutige Termine, Unterlagen für einen Termin) lassen sich auch ohne Internetverbindung **ansehen**. | SOLL | ❓ |
 | NFA-41 | Änderungen mehrerer Familienmitglieder werden zuverlässig zusammengeführt; es gehen keine Einträge verloren. | MUSS | ❓ |
-| NFA-42 | Erinnerungen (z. B. an Termine, Fristen) kommen als Benachrichtigung auf dem Handy an. | SOLL | ❓ |
+| NFA-42 | Erinnerungen (z. B. an Termine, Fristen) kommen als Push-Benachrichtigung auf dem Handy an. **Nicht in Version 1** – Erinnerungen werden zunächst in der App angezeigt. | SOLL | ⏸ |
 
 ## 6. Bedienbarkeit
 

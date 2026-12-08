@@ -28,17 +28,20 @@ Von Melanie festgelegt (✅):
 - **Sehschärfe** (NFA-54): Alle für Kinder wichtigen Elemente müssen bei einem Visus von ca. 60 % auf dem Tablet
   funktionieren – höchste Priorität für alle Kinderfunktionen.
 - **Datenort** (NFA-20): Betrieb **bei uns zu Hause** (Self-Hosting), keine Cloud-Anbieter.
+- **Zugang** (NFA-22, NFA-26): Schutz über Anmeldung und HTTPS, **kein VPN** (technisch zu aufwendig).
+- **Bewusst nicht in Version 1** (⏸): Push-Benachrichtigungen (NFA-42, NFA-27) – Erinnerungen zunächst nur in der
+  App; Datensicherung (NFA-30, NFA-33).
 
 ## Offene Punkte
 
 - Prüfkriterien zu NFA-54 (Schriftgröße ≥ 24 px, Kontrast 7 : 1, Tippflächen ≥ 64 px usw.) sind Vorschläge von
   Claude – ggf. mit Augenarzt oder Sehfrühförderung abstimmen.
 - Folgen aus dem Betrieb zu Hause, als Annahmen aufgenommen und noch zu bestätigen:
-  - Zugriff von unterwegs nur über gesicherten Zugang wie VPN (NFA-26).
-  - Push-Benachrichtigungen auf Android laufen normalerweise über einen Dienst des Herstellers – daher keine
-    sensiblen Inhalte darin oder ein eigener Push-Dienst (NFA-27).
-  - Zweite, verschlüsselte Sicherung außer Haus gegen Defekt, Brand oder Diebstahl (NFA-33).
+  - Soll die App auch **von unterwegs** erreichbar sein oder nur im Heim-WLAN? Bei Erreichbarkeit von außen
+    gelten zusätzliche Schutzmaßnahmen (NFA-28). Klärung spätestens bei der Technikentscheidung.
   - Laufende Kosten inkl. Strom; Hardwarekosten werden bei der Technikentscheidung bewertet (NFA-70).
+- Ohne Datensicherung können Daten bei einem Defekt des Servers verloren gehen; der Datenexport (NFA-31) bietet
+  eine einfache Absicherung. NFA-30/33 vor dem Alltagseinsatz erneut bewerten.
 - Alle übrigen mit ❓ markierten Anforderungen sind Vorschläge von Claude.
 
 ## Nächster Schritt
