@@ -12,8 +12,9 @@ Maßgebliche nichtfunktionale Anforderungen (siehe [nichtfunktionale-anforderung
 - **NFA-20, NFA-22, NFA-26**: Betrieb zu Hause (Self-Hosting), Anmeldung und HTTPS, kein VPN.
 - **NFA-40**: wichtige Informationen auch offline ansehen (SOLL).
 - **NFA-71, NFA-72**: wenig Pflegeaufwand, quelloffene Bausteine.
-- **NFA-83**: Melanie (Java-Entwicklerin) muss den Code verstehen können. Hauptsprache ist Java, andere Sprachen
-  nur wo unvermeidbar und so wenig wie möglich (MUSS).
+- **NFA-83** (ursprüngliche Fassung): Melanie (Java-Entwicklerin) muss den Code verstehen können. Hauptsprache ist
+  Java, andere Sprachen nur wo unvermeidbar und so wenig wie möglich (MUSS). Mit dieser Entscheidung angepasst,
+  siehe unten.
 
 Gemeinsame Basis aller betrachteten Optionen: ein **Java-Server mit Spring Boot** (Java 21 LTS, Maven) zu Hause und
 eine **installierbare Web-App (PWA)**, die auf allen Geräten im Browser läuft und auf den Startbildschirm gelegt
@@ -39,7 +40,7 @@ werden kann (kein App-Store nötig). Die Optionen unterscheiden sich darin, wie 
 - ➕ Maximale Flexibilität bei der Oberfläche, sehr app-artige Bedienung möglich.
 - ➕ Offline-Ansicht und später sogar Offline-Bearbeitung möglich (NFA-40, NFA-41).
 - ➕ Klare Trennung von Server und Oberfläche erleichtert spätere Erweiterungen (NFA-13, NFA-81).
-- ➖ Ein großer Teil des Codes (die Oberfläche) ist in TypeScript → steht im Spannungsfeld zu NFA-83.
+- ➖ Ein großer Teil des Codes (die Oberfläche) ist in TypeScript → widerspricht der ursprünglichen NFA-83.
 - ➖ Zweite Build-Kette (Node.js/npm) mit schnelllebigen Abhängigkeiten → mehr Pflegeaufwand (NFA-71).
 
 Verworfen: native bzw. Multiplattform-Apps (Kotlin/Compose Multiplatform, Flutter), weil nicht Java und
@@ -54,15 +55,18 @@ Melanie hat sich für **Option C** entschieden:
 - **Server**: Java 21 (LTS), Spring Boot, Maven; stellt eine REST-Schnittstelle (JSON) bereit.
 - **Oberfläche**: Single-Page-App in **TypeScript**, ausgeliefert als **PWA** (Startbildschirm, Service Worker für
   die Offline-Ansicht).
-- **Frontend-Framework**: vorgeschlagen ist **Angular**, weil es mit Klassen, Dependency Injection, strenger
-  Typisierung und fester Projektstruktur Java/Spring am nächsten kommt und damit NFA-83 am wenigsten belastet.
-  Die endgültige Wahl wird bei der Annahme dieser Entscheidung bestätigt.
+- **Frontend-Framework**: **Angular** (von Melanie bestätigt). Es kommt mit Klassen, Dependency Injection, strenger
+  Typisierung, fester Projektstruktur und eingebautem PWA-Modul Java/Spring am nächsten. Betrachtete Alternativen:
+  Vue (leicht lesbar, aber weniger vorgegebene Struktur), React (größtes Ökosystem, aber JSX und viele
+  Zusatzbibliotheken → mehr Pflege), Svelte (sehr schlank, aber kleines Ökosystem und Bruch der API mit Version 5),
+  Lit/Preact (zu wenig fertige Bausteine).
 - **Ein Build**: Das Frontend wird über Maven mitgebaut (z. B. `frontend-maven-plugin`) und vom Spring-Boot-Server
   ausgeliefert, sodass zu Hause nur **ein** Programm läuft.
 
-**Abweichung von NFA-83:** Option C nutzt TypeScript für die gesamte Oberfläche, nicht nur „so wenig wie
-möglich“. Nach den Regeln der NFAs muss diese Abweichung ausdrücklich begründet oder NFA-83 angepasst werden.
-Das ist vor dem Status „angenommen“ zu klären (siehe Konsequenzen).
+**Anpassung von NFA-83:** Weil Option C TypeScript für die gesamte Oberfläche nutzt, wurde NFA-83 mit dieser
+Entscheidung angepasst: Server und Fachlogik (inkl. Rechteprüfung und Datenschutz) ausschließlich in Java; die
+Oberfläche in TypeScript mit einem verbreiteten Framework, „dünn“ (keine Geschäftsregeln), strikt typisiert und mit
+möglichst wenigen Zusatzbibliotheken.
 
 ## Konsequenzen
 
@@ -80,12 +84,6 @@ Negativ / schwerer:
   die Oberfläche bleibt „dünn“.
 - Zwei Werkzeugketten (Maven und npm) und zwei Testwelten (JUnit und Frontend-Tests) für NFA-80.
 - Höherer Pflegeaufwand durch npm-Abhängigkeiten; Updates sollten gebündelt und möglichst automatisiert werden.
-
-Offen bis zur Annahme:
-
-- Begründung der Abweichung von NFA-83 festhalten oder NFA-83 anpassen (z. B. „Oberfläche in TypeScript erlaubt,
-  Fachlogik ausschließlich in Java“).
-- Frontend-Framework bestätigen (Vorschlag: Angular).
 
 Folgeentscheidungen (eigene Dateien): Datenbank, Server-Hardware und Hosting zu Hause, Erreichbarkeit von unterwegs
 (NFA-28), Anmeldung.
