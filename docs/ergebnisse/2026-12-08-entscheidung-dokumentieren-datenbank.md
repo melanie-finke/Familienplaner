@@ -1,6 +1,6 @@
 # Ergebnis: entscheidung-dokumentieren – Datenbank
 
-Datum: 08.12.2026 · Skill: `entscheidung-dokumentieren` · Pull Request: siehe Branch `docs/entscheidung-datenbank`
+Datum: 08.12.2026 · Skill: `entscheidung-dokumentieren` · Pull Request: #7
 
 ## Ausgangslage
 
