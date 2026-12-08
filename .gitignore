@@ -7,8 +7,19 @@ Desktop.ini
 .vscode/
 .idea/
 *.swp
+.project
+.classpath
+.settings/
+.factorypath
 
 # Geheimnisse
 .env
 .env.*
 !.env.example
+
+# Build
+target/
+frontend/node/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/

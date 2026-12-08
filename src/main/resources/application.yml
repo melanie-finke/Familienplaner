@@ -1,0 +1,33 @@
+# Settings of the Familienplaner server.
+# Secrets (database password) never go here – they come from the file .env (not in Git) or the environment.
+spring:
+  application:
+    name: familienplaner
+  config:
+    # Reads DB_PASSWORD etc. from .env in the working directory, the same file docker compose uses
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:familienplaner}
+    username: ${DB_USER:familienplaner}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  web:
+    resources:
+      # The Angular app is served by SpaWebConfig
+      add-mappings: false
+
+server:
+  port: ${PORT:8080}
+
+familienplaner:
+  session:
+    idle-timeout: 30d
+    # Only over HTTPS (NFA-22). For local development without HTTPS use the profile "dev".
+    cookie-secure: true

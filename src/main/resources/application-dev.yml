@@ -1,0 +1,4 @@
+# Local development on http://localhost – the session cookie may also be sent without HTTPS.
+familienplaner:
+  session:
+    cookie-secure: false
