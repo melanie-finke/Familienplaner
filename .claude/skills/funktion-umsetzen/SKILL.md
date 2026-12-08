@@ -29,6 +29,7 @@ Ergebnisdokument in `docs/ergebnisse/` (auf `main` und in offenen Pull Requests)
 4. **Umsetzen** in kleinen Commits nach Conventional Commits (`feat: …`, `test: …`, `refactor: …`).
    - Code, Bezeichner und Kommentare auf Englisch, Texte der Oberfläche auf Deutsch.
    - Jede Akzeptanzbedingung mit einem automatisierten Test abdecken, wo sinnvoll möglich.
+   - Die nichtfunktionalen Anforderungen (`docs/nichtfunktionale-anforderungen.md`) einhalten.
    - Keine echten Familiendaten, keine Zugangsdaten im Code; Testdaten erfunden.
 5. **Prüfen**: Tests und Linter laufen lassen; die App starten und den Hauptablauf selbst durchspielen.
 6. **Pull Request** nach `main`, Beschreibung auf Deutsch:

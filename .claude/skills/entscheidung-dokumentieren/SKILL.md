@@ -20,7 +20,8 @@ Ergebnisdokument in `docs/ergebnisse/` (auf `main` und in offenen Pull Requests)
 
 ## Ablauf
 
-1. **Bestehende Entscheidungen lesen** in `docs/entscheidungen/`, um Widersprüche oder Ersetzungen zu erkennen.
+1. **Bestehende Entscheidungen lesen** in `docs/entscheidungen/`, um Widersprüche oder Ersetzungen zu erkennen,
+   und `docs/nichtfunktionale-anforderungen.md`: Jede Option gegen die relevanten NFA-IDs prüfen.
 2. **Optionen aufbereiten**: 2–3 realistische Optionen mit Vor- und Nachteilen, verständlich auch ohne
    Technik-Detailwissen. Kriterien für dieses Projekt besonders beachten: Datenschutz von Familiendaten,
    Kosten, Bedienbarkeit auf dem Handy, Wartungsaufwand.

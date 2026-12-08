@@ -16,7 +16,8 @@ Ergebnisdokument in `docs/ergebnisse/` (auf `main` und in offenen Pull Requests)
 ## Ablauf
 
 1. **Grundlage lesen**: Backlog-Eintrag in `docs/backlog.md`, zugehörige Idee in `docs/brainstorming.md`,
-   vorhandene Spezifikationen in `docs/spezifikationen/` (Überschneidungen und Abhängigkeiten erkennen).
+   vorhandene Spezifikationen in `docs/spezifikationen/` (Überschneidungen und Abhängigkeiten erkennen) und
+   `docs/nichtfunktionale-anforderungen.md` (betroffene NFA-IDs in der Spezifikation unter „Fachliche Regeln“ nennen).
 2. **Im Dialog klären** – in kleinen Runden, höchstens 3 Fragen auf einmal, mit Vorschlägen statt offener Fragen,
    wo möglich:
    - Wer nutzt die Funktion, in welcher Situation, auf welchem Gerät (Handy unterwegs, PC zu Hause)?
