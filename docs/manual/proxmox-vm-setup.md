@@ -16,7 +16,7 @@ Storage `hdd-backup`). Auf dem Host läuft bereits die VM `scuba-crm` (VM 100, 4
 | Name in Proxmox | `familienplaner` |
 | Rechnername | `family-plan-prod` |
 | Benutzer | `family` |
-| IP-Adresse | `192.168.178.212` (Vorschlag, vorher prüfen, dass sie frei ist) |
+| IP-Adresse | `192.168.178.212` |
 
 > ⚠️ **Offene Entscheidung Hosting:** Wie die App von unterwegs erreichbar wird (NFA-26: kein VPN, NFA-28) und woher
 > das HTTPS-Zertifikat kommt (NFA-22), ist noch nicht entschieden. Bei scuba-crm läuft das über einen Cloudflare
@@ -219,7 +219,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 
 ## 5. Feste IP-Adresse
 
-Die VM bekommt **`192.168.178.212`** (außerhalb des DHCP-Bereichs der Fritzbox), fest im OS eingestellt. Debian
+Die VM läuft unter **`192.168.178.212`** (außerhalb des DHCP-Bereichs der Fritzbox), fest im OS eingestellt. Debian
 verwendet `/etc/network/interfaces` (kein netplan).
 
 Über die **Proxmox-Konsole** (nicht per SSH, die Verbindung bricht beim Umstellen ab):
