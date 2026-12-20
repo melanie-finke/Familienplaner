@@ -13,7 +13,7 @@ Storage `hdd-backup`). Auf dem Host läuft bereits die VM `scuba-crm` (VM 100, 4
 | Eigenschaft | Wert |
 |---|---|
 | VM-ID | `200` |
-| Name in Proxmox | `familienplaner` |
+| Name in Proxmox | `family-plan` |
 | Rechnername | `family-plan-prod` |
 | Benutzer | `family` |
 | IP-Adresse | `192.168.178.212` |
@@ -58,7 +58,7 @@ ls -lh                                     # ISO muss ca. 700–800 MB groß sei
 |---|---|
 | Node | unverändert |
 | VM ID | `200` |
-| Name | `familienplaner` |
+| Name | `family-plan` |
 | Resource Pool | leer |
 | Start at boot *(Advanced)* | ✅ an |
 | Start/Shutdown order *(Advanced)* | `2` (scuba-crm startet zuerst) |
@@ -147,7 +147,7 @@ ls -lh                                     # ISO muss ca. 700–800 MB groß sei
 
 | Key | Erwarteter Wert |
 |---|---|
-| name | `familienplaner` |
+| name | `family-plan` |
 | onboot | `1` |
 | ostype | `l26` |
 | ide2 | `local:iso/debian-13…-netinst.iso,media=cdrom` |
@@ -261,14 +261,14 @@ IPv6 bezieht die VM weiterhin automatisch per SLAAC von der Fritzbox.
 Der Storage `hdd-backup` auf der HDD und die Mail-Benachrichtigungen sind auf dem Host schon eingerichtet (siehe
 Anleitung der scuba-crm-VM). Es muss nur die neue VM in die Sicherung aufgenommen werden.
 
-**Rechenzentrum → Backup → bestehenden Job bearbeiten** → unter Selection zusätzlich VM `200` (`familienplaner`)
+**Rechenzentrum → Backup → bestehenden Job bearbeiten** → unter Selection zusätzlich VM `200` (`family-plan`)
 anhaken. Alternativ ein eigener Job mit denselben Werten:
 
 | Feld | Wert |
 |---|---|
 | Storage | `hdd-backup` |
 | Schedule | täglich `03:30` (nach dem scuba-crm-Backup) |
-| Selection | VM `200` `familienplaner` |
+| Selection | VM `200` `family-plan` |
 | Mode | `Snapshot` |
 | Compression | `ZSTD` |
 | Vorhaltung | Behalte letzte `7`, wöchentlich `4`, monatlich `3` |
@@ -294,7 +294,7 @@ Zurückspielen**, dort ist die Ziel-VM-ID wählbar.
    - Optionen → **Beim Booten starten** → aus
 3. Starten, in der Konsole als `family` prüfen:
    ```bash
-   systemctl is-active postgresql familienplaner
+   systemctl is-active postgresql family-plan
    curl -s http://127.0.0.1:8080/actuator/health
    ```
 4. VM 999 stoppen → **Mehr → Entfernen** (✅ aus Jobkonfigurationen entfernen, ✅ nicht referenzierte Datenträger
@@ -311,26 +311,29 @@ Debian 13 liefert OpenJDK 21 und PostgreSQL 17, passend zu Entscheidung 0001 (Ja
 
 ```bash
 sudo apt install -y openjdk-21-jre-headless postgresql
-mkdir -p /home/family/familienplaner/{app,config}
-chmod 700 /home/family/familienplaner/config
+mkdir -p /home/family/family-plan/{app,config}
+chmod 700 /home/family/family-plan/config
 ```
 
 Datenbank und Benutzer anlegen. Das Passwort neu erzeugen und im Passwort-Manager ablegen, nicht ins Repo:
 
 ```bash
 sudo -u postgres psql <<'SQL'
-CREATE USER familienplaner WITH PASSWORD '<neues-passwort>';
-CREATE DATABASE familienplaner OWNER familienplaner;
+CREATE USER family_plan WITH PASSWORD '<neues-passwort>';
+CREATE DATABASE family_plan OWNER family_plan;
 SQL
 ```
+
+In PostgreSQL heißen Datenbank und Benutzer `family_plan`, weil ein Bindestrich in Namen sonst überall in
+Anführungszeichen stehen müsste.
 
 PostgreSQL lauscht in der Standardeinstellung nur auf `localhost`. Das bleibt so, die App läuft in derselben VM.
 
 **Noch offen** (folgt mit der ersten Inbetriebnahme bzw. der Hosting-Entscheidung):
 
-- systemd-Unit `familienplaner.service` für das Spring-Boot-JAR (das Angular-Frontend ist darin enthalten, es läuft
+- systemd-Unit `family-plan.service` für das Spring-Boot-JAR (das Angular-Frontend ist darin enthalten, es läuft
   nur **ein** Programm, siehe Entscheidung 0001)
-- Konfiguration unter `/home/family/familienplaner/config/application.properties` (Rechte `600`)
+- Konfiguration unter `/home/family/family-plan/config/application.properties` (Rechte `600`)
 - Deploy-Skript vom Entwicklungsrechner
 - Erreichbarkeit von unterwegs und HTTPS-Zertifikat (NFA-22, NFA-26, NFA-28)
 - Notfall-Zugang am Server (offener Punkt aus Spezifikation [001](../spezifikationen/001-grundgeruest.md))
