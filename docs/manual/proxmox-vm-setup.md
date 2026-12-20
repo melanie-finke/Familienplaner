@@ -329,8 +329,8 @@ Anführungszeichen stehen müsste.
 
 PostgreSQL lauscht in der Standardeinstellung nur auf `localhost`. Das bleibt so, die App läuft in derselben VM.
 
-✅ Auf `family-plan-prod` erledigt (20.12.2026): JDK, PostgreSQL sowie Datenbank und Benutzer `family_plan` sind
-eingerichtet.
+✅ Auf `family-plan-prod` erledigt (20.12.2026): JDK, PostgreSQL, die Verzeichnisse unter `/home/family/family-plan` sowie
+Datenbank und Benutzer `family_plan` sind eingerichtet.
 
 **Noch offen** (folgt mit der ersten Inbetriebnahme bzw. der Hosting-Entscheidung):
 
