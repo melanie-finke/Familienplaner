@@ -201,7 +201,14 @@ Danach zeigt Proxmox unter **VM → Summary** die IP-Adresse an. SSH-Key vom eig
 ssh-copy-id family@<ip-der-vm>
 ```
 
-Anmeldung per Passwort über SSH abschalten (erst, nachdem der Login per Key funktioniert):
+Von einem Windows-Rechner (dort gibt es kein `ssh-copy-id`) in PowerShell:
+
+```powershell
+type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh family@192.168.178.212 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+```
+
+Anmeldung per Passwort über SSH abschalten, **erst wenn alle Admins (beide Eltern) ihren Key hinterlegt haben** und
+der Login per Key funktioniert:
 
 ```bash
 echo 'PasswordAuthentication no' | sudo tee /etc/ssh/sshd_config.d/10-no-password.conf
