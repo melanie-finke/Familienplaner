@@ -3,7 +3,7 @@
 Stand: 20.12.2026 · Status: **Entwurf**. Die Hosting-Entscheidung ist noch offen (siehe Hinweis unten).
 
 Anleitung für die Einrichtung einer Debian-VM auf dem vorhandenen Proxmox-VE-Host zu Hause. Die VM
-`familienplaner-prod` betreibt den Spring-Boot-Server und PostgreSQL (siehe Entscheidungen
+`family-plan-prod` betreibt den Spring-Boot-Server und PostgreSQL (siehe Entscheidungen
 [0001](../entscheidungen/0001-technologie-stack.md) und [0002](../entscheidungen/0002-datenbank.md)). Aufbau und Werte
 folgen der bewährten VM des Projekts scuba-crm, die auf demselben Host läuft.
 
@@ -12,10 +12,10 @@ Storage `hdd-backup`). Auf dem Host läuft bereits die VM `scuba-crm` (VM 100, 4
 
 | Eigenschaft | Wert |
 |---|---|
-| VM-ID | `101` |
+| VM-ID | `200` |
 | Name in Proxmox | `familienplaner` |
-| Rechnername | `familienplaner-prod` |
-| Benutzer | `familie` |
+| Rechnername | `family-plan-prod` |
+| Benutzer | `family` |
 | IP-Adresse | `192.168.178.212` (Vorschlag, vorher prüfen, dass sie frei ist) |
 
 > ⚠️ **Offene Entscheidung Hosting:** Wie die App von unterwegs erreichbar wird (NFA-26: kein VPN, NFA-28) und woher
@@ -57,7 +57,7 @@ ls -lh                                     # ISO muss ca. 700–800 MB groß sei
 | Feld | Wert |
 |---|---|
 | Node | unverändert |
-| VM ID | `101` |
+| VM ID | `200` |
 | Name | `familienplaner` |
 | Resource Pool | leer |
 | Start at boot *(Advanced)* | ✅ an |
@@ -90,7 +90,7 @@ ls -lh                                     # ISO muss ca. 700–800 MB groß sei
 |---|---|
 | Bus/Device | `SCSI` `0` |
 | Storage | `local-lvm` (NVMe) |
-| Disk size (GiB) | `32` |
+| Disk size (GiB) | `12` |
 | Cache | Default (No cache) |
 | Discard | ✅ an |
 | IO thread | ✅ an |
@@ -98,9 +98,11 @@ ls -lh                                     # ISO muss ca. 700–800 MB groß sei
 | Backup *(Advanced)* | ✅ an |
 | Read-only / Skip replication *(Advanced)* | ❌ aus |
 
-> Die Disk liegt auf der **NVMe**, weil PostgreSQL viele kleine zufällige Zugriffe macht. 32 GB reichen für System,
-> App und Datenbank inklusive Fotos (Entscheidung 0002: Fotos liegen in der Datenbank). Die Disk lässt sich später
-> vergrößern, aber kaum verkleinern.
+> Die Disk liegt auf der **NVMe**, weil PostgreSQL viele kleine zufällige Zugriffe macht. 12 GB reichen für System
+> (ca. 2–3 GB), App und Datenbank zum Start. Weil die Fotos in der Datenbank liegen (Entscheidung 0002), wächst sie
+> mit der Zeit: Belegung mit `df -h /` im Blick behalten. Die Disk lässt sich jederzeit vergrößern
+> (**VM → Hardware → Hard Disk → Disk Action → Resize**, danach in der VM die Partition erweitern), aber kaum
+> verkleinern.
 
 ### CPU
 
@@ -119,14 +121,17 @@ ls -lh                                     # ISO muss ca. 700–800 MB groß sei
 
 | Feld | Wert |
 |---|---|
-| Memory (MiB) | `4096` |
-| Minimum memory (MiB) *(Advanced)* | `4096` |
+| Memory (MiB) | `2048` |
+| Minimum memory (MiB) *(Advanced)* | `2048` |
 | Ballooning Device *(Advanced)* | ✅ an |
 | KSM erlaubt *(Advanced)* | ✅ an |
 
 > **Minimum = Memory**, damit Proxmox der VM nie RAM entzieht (Java und PostgreSQL vertragen schrumpfenden Speicher
-> schlecht). Aufteilung des Hosts: 8 GB scuba-crm, 4 GB Familienplaner, 4 GB für Proxmox und Puffer. Mehr RAM sollte
-> der Familienplaner-VM ohne Aufrüstung des Hosts nicht zugeteilt werden.
+> schlecht). Aufteilung des Hosts: 8 GB scuba-crm, 2 GB Familienplaner, 6 GB für Proxmox und Puffer.
+>
+> 2 GB sind knapp für Spring Boot und PostgreSQL zusammen. Die JVM nimmt sich ohne Vorgabe nur ein Viertel des RAMs
+> als Heap (ca. 512 MB). Das reicht für den Start; wird es eng, in der systemd-Unit `-Xmx` setzen bzw. die VM auf
+> 3–4 GB erhöhen (VM herunterfahren, **Hardware → Memory**). Den echten Verbrauch zeigt **VM → Summary**.
 
 ### Network
 
@@ -149,10 +154,10 @@ ls -lh                                     # ISO muss ca. 700–800 MB groß sei
 | machine | `q35` |
 | agent | `1` |
 | scsihw | `virtio-scsi-single` |
-| scsi0 | `local-lvm:32,discard=on,iothread=on,ssd=1` |
+| scsi0 | `local-lvm:12,discard=on,iothread=on,ssd=1` |
 | sockets / cores | `1` / `2` |
 | cpu | `host` |
-| memory / balloon | `4096` / `4096` |
+| memory / balloon | `2048` / `2048` |
 | net0 | `virtio,bridge=vmbr0,firewall=1` |
 
 ✅ **„Start after created“** anhaken → **Finish** → VM auswählen → **Console**.
@@ -167,12 +172,12 @@ In der Console: **„Install“** (textbasiert) oder „Graphical install“.
 |---|---|
 | Sprache / Standort / Tastatur | Deutsch / Deutschland / Deutsch |
 | Netzwerk | automatisch per DHCP (feste IP siehe Abschnitt 5) |
-| Rechnername | `familienplaner-prod` |
+| Rechnername | `family-plan-prod` |
 | Domain | leer |
 | Root-Passwort | **leer lassen** → root wird gesperrt, der erste Benutzer bekommt `sudo` |
-| Benutzer | Name `familie`, Benutzername `familie`, starkes Passwort (Passwort-Manager) |
+| Benutzer | Name `family`, Benutzername `family`, starkes Passwort (Passwort-Manager) |
 | Zeitzone | Berlin |
-| Partitionierung | „Geführt – vollständige Festplatte verwenden“ → die 32-GB-Disk → „Alle Dateien auf eine Partition“ |
+| Partitionierung | „Geführt – vollständige Festplatte verwenden“ → die 12-GB-Disk → „Alle Dateien auf eine Partition“ |
 | Paketmanager-Spiegel | Deutschland → `deb.debian.org` |
 | Popularity-Contest | Nein |
 | Softwareauswahl | **nur** „SSH server“ und „Standard-Systemwerkzeuge“ (keine Desktop-Umgebung!) |
@@ -193,7 +198,7 @@ sudo systemctl enable --now qemu-guest-agent
 Danach zeigt Proxmox unter **VM → Summary** die IP-Adresse an. SSH-Key vom eigenen Rechner hinterlegen:
 
 ```bash
-ssh-copy-id familie@<ip-der-vm>
+ssh-copy-id family@<ip-der-vm>
 ```
 
 Anmeldung per Passwort über SSH abschalten (erst, nachdem der Login per Key funktioniert):
@@ -249,14 +254,14 @@ IPv6 bezieht die VM weiterhin automatisch per SLAAC von der Fritzbox.
 Der Storage `hdd-backup` auf der HDD und die Mail-Benachrichtigungen sind auf dem Host schon eingerichtet (siehe
 Anleitung der scuba-crm-VM). Es muss nur die neue VM in die Sicherung aufgenommen werden.
 
-**Rechenzentrum → Backup → bestehenden Job bearbeiten** → unter Selection zusätzlich VM `101` (`familienplaner`)
+**Rechenzentrum → Backup → bestehenden Job bearbeiten** → unter Selection zusätzlich VM `200` (`familienplaner`)
 anhaken. Alternativ ein eigener Job mit denselben Werten:
 
 | Feld | Wert |
 |---|---|
 | Storage | `hdd-backup` |
 | Schedule | täglich `03:30` (nach dem scuba-crm-Backup) |
-| Selection | VM `101` `familienplaner` |
+| Selection | VM `200` `familienplaner` |
 | Mode | `Snapshot` |
 | Compression | `ZSTD` |
 | Vorhaltung | Behalte letzte `7`, wöchentlich `4`, monatlich `3` |
@@ -272,7 +277,7 @@ Ersten Lauf sofort starten: Job auswählen → **„Jetzt ausführen“** → im
 In der deutschen Oberfläche heißt die Funktion **„Zurückspielen“**: **`hdd-backup` → Backups → Eintrag →
 Zurückspielen**, dort ist die Ziel-VM-ID wählbar.
 
-**Ernstfall:** defekte VM 101 stoppen, Backup auf **VM 101** zurückspielen, starten.
+**Ernstfall:** defekte VM 200 stoppen, Backup auf **VM 200** zurückspielen, starten.
 
 **Test-Wiederherstellung** (für NFA-30 mindestens einmal durchführen und hier mit Datum vermerken):
 
@@ -280,7 +285,7 @@ Zurückspielen**, dort ist die Ziel-VM-ID wählbar.
 2. **Vor dem Start** entschärfen (die Kopie hat dieselbe IP):
    - Hardware → Netzwerkgerät → ✅ **Trennen** (`link_down=1`)
    - Optionen → **Beim Booten starten** → aus
-3. Starten, in der Konsole als `familie` prüfen:
+3. Starten, in der Konsole als `family` prüfen:
    ```bash
    systemctl is-active postgresql familienplaner
    curl -s http://127.0.0.1:8080/actuator/health
@@ -299,8 +304,8 @@ Debian 13 liefert OpenJDK 21 und PostgreSQL 17, passend zu Entscheidung 0001 (Ja
 
 ```bash
 sudo apt install -y openjdk-21-jre-headless postgresql
-mkdir -p /home/familie/familienplaner/{app,config}
-chmod 700 /home/familie/familienplaner/config
+mkdir -p /home/family/familienplaner/{app,config}
+chmod 700 /home/family/familienplaner/config
 ```
 
 Datenbank und Benutzer anlegen. Das Passwort neu erzeugen und im Passwort-Manager ablegen, nicht ins Repo:
@@ -318,7 +323,7 @@ PostgreSQL lauscht in der Standardeinstellung nur auf `localhost`. Das bleibt so
 
 - systemd-Unit `familienplaner.service` für das Spring-Boot-JAR (das Angular-Frontend ist darin enthalten, es läuft
   nur **ein** Programm, siehe Entscheidung 0001)
-- Konfiguration unter `/home/familie/familienplaner/config/application.properties` (Rechte `600`)
+- Konfiguration unter `/home/family/familienplaner/config/application.properties` (Rechte `600`)
 - Deploy-Skript vom Entwicklungsrechner
 - Erreichbarkeit von unterwegs und HTTPS-Zertifikat (NFA-22, NFA-26, NFA-28)
 - Notfall-Zugang am Server (offener Punkt aus Spezifikation [001](../spezifikationen/001-grundgeruest.md))
